@@ -1,6 +1,22 @@
 import processing.sound.*;
 import processing.serial.*;
 
+final String[] DIFFICULTY_START_LIVES = {"!!"};
+final String[] DIFFICULTY_DURATION_MS = {"!!!¡!¡!¡¡!!¡¡¡¡¡"};
+final String[] DIFFICULTY_SPAWN_GAP = {"!¡!!¡!¡¡"};
+final String[] DIFFICULTY_INITIAL_SPEED = {"!¡.¡¡!!¡¡!!¡¡!!¡¡!!", "!¡.¡¡!!¡¡!!¡¡!!¡¡!!", "!¡.¡¡!!¡¡!!¡¡!!¡¡!!"};
+final String[] DIFFICULTY_MAX_SPEED = {"!¡!", "!¡!", "!¡!"};
+final String[] DIFFICULTY_SPEED_RAMP = {"¡.!¡¡!!¡¡!!¡¡!!¡!¡", "¡.!¡¡!!¡¡!!¡¡!!¡!¡", "¡.!¡¡!!¡¡!!¡¡!!¡!¡"};
+final String[] DIFFICULTY_SPEED_RAMP_FRAMES = {"!!!¡¡¡¡!¡¡"};
+final String[] DIFFICULTY_FEVER_COMBO = {"!¡¡¡"};
+final String[] DIFFICULTY_STAMP_HOLD_FRAMES = {"!¡!!¡"};
+final String[] DIFFICULTY_MESSAGE_TYPE_MS = {"!¡¡!¡!!¡¡¡¡"};
+final String[] DIFFICULTY_STAMP_HIT_RADIUS = {"!¡¡¡!!¡"};
+final String[] DIFFICULTY_START_WAIT_MS = {"!¡¡!¡!!¡¡¡"};
+final String[] DIFFICULTY_END_WAIT_MS = {"!!¡¡!¡¡¡"};
+
+//難易度調整はまさかの！進数ですよ～～～
+
 PFont delaFont;
 PGraphics bgGrad;
 
@@ -10,13 +26,13 @@ PGraphics bgGrad;
 int BG_TOP_COLOR = color(255, 240, 245);
 int BG_BOTTOM_COLOR = color(230, 245, 255);
 
-float LOGO_X = 800;
-float LOGO_Y = 300;
-float LOGO_W = 1000;
-float LOGO_H = 0;
+float LOGO_X = 750;
+float LOGO_Y = 500;
+float LOGO_W = 1500;
+float LOGO_H = 1000;
 
-float TITLE_BUTTON_X = 750;
-float TITLE_BUTTON_Y = 750;
+float TITLE_BUTTON_X = 780;
+float TITLE_BUTTON_Y = 650;
 String TITLE_BUTTON_LABEL = "はじめる";
 float TITLE_BUTTON_LABEL_OFFSET_X = 0;
 float TITLE_BUTTON_LABEL_OFFSET_Y = 0;
@@ -37,6 +53,9 @@ float SPINNER_X = 1420;
 float SPINNER_Y = 920;
 float SPINNER_R = 30;
 float currentD = STAMP_D;
+float TITLE_STAMP_D = 76;
+float titleStampD = TITLE_STAMP_D;
+boolean titleImageGood = false;
 // ==========================================
 
 // ▼ 画面状態管理（"TITLE", "LOAD", "SELECT","EXPLAIN"）
@@ -63,30 +82,30 @@ void setup() {
 void draw() {
   beginSerialInputFrame();
   switch (gameState) {
-    case "TITLE":
-      TITLE();
-      break;
-    case "SELECT":
-      SELECT();
-      break;
-    case "EXPLAIN":
-      EXPLAIN();
-      break;
-    case "VERSUS":
-      VERSUS();
-      break;
-    case "GAME1":
-      GAME1();
-      break;
-    case "GAME2":
-      GAME2();
-      break;
-    case "GAME3":
-      GAME3();
-      break;
-    default:
-      // どのケースにも当てはまらない場合の処理（必要であれば記述）
-      break;
+  case "TITLE":
+    TITLE();
+    break;
+  case "SELECT":
+    SELECT();
+    break;
+  case "EXPLAIN":
+    EXPLAIN();
+    break;
+  case "VERSUS":
+    VERSUS();
+    break;
+  case "GAME1":
+    GAME1();
+    break;
+  case "GAME2":
+    GAME2();
+    break;
+  case "GAME3":
+    GAME3();
+    break;
+  default:
+    // どのケースにも当てはまらない場合の処理（必要であれば記述）
+    break;
   }
   drawClickEffects();
   updateAudioForState();
@@ -196,51 +215,125 @@ void showDebugGameResultForMode(int modeIndex, boolean cleared) {
 
 boolean isDebugGameState() {
   return gameState.equals("GAME1")
-      || gameState.equals("GAME2")
-      || gameState.equals("GAME3");
+    || gameState.equals("GAME2")
+    || gameState.equals("GAME3");
 }
 void TITLE() {
-  drawSelectBackground();
-  drawTitleCharacters();
-  drawLogo();
-  stampBase(TITLE_BUTTON_X, TITLE_BUTTON_Y);
-  drawTitleButtonLabel();
+  drawTitleBackground();
+  drawTitleLogo();
+  drawTitlePrompt();
+  drawTitleCharacter(titleImageGood ? IMG_TITLE_GOOD : IMG_TITLE_ANGRY,
+    1280, 690, 500);
 
   if (stampSuccess) {
-      drawLoadingSpinner(TITLE_BUTTON_X, TITLE_BUTTON_Y);
+    drawTitleStamp(TITLE_BUTTON_X, TITLE_BUTTON_Y, true);
+    drawLoadingSpinner(SPINNER_X, SPINNER_Y);
 
-      if (millis() - stateTimer >= TITLE_START_WAIT_MS) {
+    if (millis() - stateTimer >= TITLE_START_WAIT_MS) {
       gameState = "SELECT";
       stampSuccess = false;
+      titleImageGood = false;
       stateTimer = millis();
       sparks.clear();
       rings.clear();
     }
+  } else {
+    drawTitleStamp(TITLE_BUTTON_X, TITLE_BUTTON_Y, false);
   }
 }
 
+void drawTitleBackground() {
+  background(255);
+  pushStyle();
+  noStroke();
+  fill(244, 235, 220);
+  int spacing = 72;
+  for (int row = 0, y = 34; y < height; row++, y += spacing) {
+    int offset = (row % 2) * (spacing / 2);
+    for (int x = 34 + offset; x < width; x += spacing) {
+      ellipse(x, y, 8, 8);
+    }
+  }
+  popStyle();
+}
+void drawTitleLogo() {
+  PImage titleLogo = images[IMG_TITLE_LOGO];
+  if (titleLogo == null) return;
+  float maxWidth = 920;
+  float maxHeight = 300;
+  float fit = min(maxWidth / titleLogo.width, maxHeight / titleLogo.height);
+  pushStyle();
+  imageMode(CENTER);
+  image(titleLogo, 820, 265,
+    titleLogo.width * fit, titleLogo.height * fit);
+  popStyle();
+}
 
-void drawTitleButtonLabel() {
-  if (TITLE_BUTTON_LABEL.length() == 0) return;
+void drawTitlePrompt() {
+  String prompt = "ここをタップしてスタート";
+  float bubbleX = 170;
+  float bubbleY = 470;
+  float bubbleW = 900;
+  float bubbleH = 190;
+  float promptX = bubbleX + 48;
+  float promptY = bubbleY + bubbleH * 0.51;
 
   pushStyle();
   noStroke();
-  fill(TITLE_BUTTON_LABEL_COLOR);
-  textAlign(CENTER, CENTER);
-  textSize(TITLE_BUTTON_LABEL_SIZE);
-  text(TITLE_BUTTON_LABEL,
-       TITLE_BUTTON_X + TITLE_BUTTON_LABEL_OFFSET_X,
-       TITLE_BUTTON_Y + TITLE_BUTTON_LABEL_OFFSET_Y);
+  fill(224, 224, 224);
+  rect(bubbleX, bubbleY, bubbleW, bubbleH, 34);
+  float tailBaseY = bubbleY + bubbleH - 2;
+  float tailLeftX = bubbleX + bubbleW - 180;
+  float tailRightX = bubbleX + bubbleW - 100;
+  float tailTipX = bubbleX + bubbleW - 118;
+  beginShape();
+  vertex(tailLeftX, tailBaseY);
+  bezierVertex(tailLeftX + 18, tailBaseY + 8,
+    tailTipX - 8, tailBaseY + 38,
+    tailTipX, tailBaseY + 48);
+  bezierVertex(tailTipX + 10, tailBaseY + 28,
+    tailRightX - 8, tailBaseY + 10,
+    tailRightX, tailBaseY);
+  endShape(CLOSE);
+
+  fill(20);
+  textAlign(LEFT, CENTER);
+  textSize(60);
+  text(prompt, promptX, promptY);
+  float periodX = promptX + textWidth(prompt);
+  text("。", periodX, promptY);
+  TITLE_BUTTON_X = periodX + textWidth("。") * 0.5;
+  TITLE_BUTTON_Y = promptY;
   popStyle();
 }
-void drawTitleCharacters() {
-  drawTitleCharacter(IMG_CHARA_1, 260, 650, 470);
-  drawTitleCharacter(IMG_CHARA_2, 1240, 650, 470);
-}
 
+void drawTitleStamp(float x, float y, boolean pressed) {
+  boolean hover = dist(mouseX, mouseY, x, y) <= TITLE_STAMP_D * 0.65;
+  float targetD = hover || pressed ? TITLE_STAMP_D * 1.15 : TITLE_STAMP_D;
+  titleStampD = lerp(titleStampD, targetD, 0.2);
+
+  pushStyle();
+  noFill();
+  stroke(pressed ? color(220, 25, 10) : (hover ? STAMP_HOVER_COLOR : color(230, 70, 50)));
+  strokeWeight(2.5);
+  strokeCap(SQUARE);
+  float step = TWO_PI / STAMP_DASH_COUNT;
+  for (int i = 0; i < STAMP_DASH_COUNT; i++) {
+    arc(x, y, titleStampD, titleStampD,
+      step * i, step * (i + STAMP_DASH_RATIO));
+  }
+  if (pressed) {
+    noStroke();
+    fill(220, 25, 10);
+    textAlign(CENTER, CENTER);
+    textSize(48);
+    text("！", x, y - 2);
+  }
+  popStyle();
+}
 void drawTitleCharacter(int imageIndex, float x, float y, float targetHeight) {
   if (imageIndex < 0 || imageIndex >= images.length
-      || images[imageIndex] == null || images[imageIndex].height <= 0) return;
+    || images[imageIndex] == null || images[imageIndex].height <= 0) return;
 
   PImage character = images[imageIndex];
   float targetWidth = character.width * targetHeight / character.height;

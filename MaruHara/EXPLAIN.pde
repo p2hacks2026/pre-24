@@ -1,4 +1,4 @@
-float EXPLAIN_BUTTON_X = 1200;
+float EXPLAIN_BUTTON_X = 1000;
 float EXPLAIN_BUTTON_Y = 750;
 
 boolean isExplainButtonAtMouse() {
@@ -20,21 +20,25 @@ void EXPLAIN() {
 
   // 番号を入れ替える処理（13と14を逆にする）
   if (characterImageIndex == 13) {
-    characterImageIndex = 14;
+    characterImageIndex = 17;
   } else if (characterImageIndex == 14) {
-    characterImageIndex = 13;
+    characterImageIndex = 18;
+  } else if (characterImageIndex == 12) {
+    characterImageIndex = 16;
   }
   if (characterImageIndex >= 0 && characterImageIndex < images.length
       && images[characterImageIndex] != null) {
     imageMode(CENTER);
-    image(images[characterImageIndex], 350, height / 2, 300, 300);
+    image(images[characterImageIndex], 350, height / 2, 300, 370);
     imageMode(CORNER);
   }
-
+  
   fill(EXPLAIN_ACCENT_COLORS[stage]);
   textAlign(CENTER, CENTER);
-  textSize(50);
-  text(STAGE_TITLE[stage] + "ステージ", 300, 110);
+  textSize(40);
+  text("TARGET",350,300);
+  textSize(70);
+  text(STAGE_TITLE[stage] + "ステージ", 350, 110);
   image(images[15],800,350);
   fill(0);
   textSize(48);

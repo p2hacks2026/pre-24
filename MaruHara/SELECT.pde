@@ -22,7 +22,7 @@ float STAGE_CARD_TOP = 200;
 float STAGE_CARD_HEIGHT = 500;
 float STAGE_CARD_CORNER = 100;
 float STAGE_START_Y = 840;
-String STAGE_TITLE[] ={"上司","彼女","母親"};
+String STAGE_TITLE[] ={"部下","彼女","母親"};
 String STAGE_START_LABEL = "START";
 
 // この画面に表示する追加ボタンの設定

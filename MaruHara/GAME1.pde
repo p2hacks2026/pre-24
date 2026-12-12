@@ -1,23 +1,22 @@
 // GAME1：赤い送信ラインへ上がっていく返信を読み、マルハラにハンコを押す
 
 final int GAME1_LINE_Y = 190;
-final int GAME1_START_LIVES = 3;
+final int GAME1_START_LIVES = difficultyValue(DIFFICULTY_START_LIVES[0]);
 final int GAME1_BUBBLE_HEIGHT = 100;
 final int GAME1_BUBBLE_FONT_SIZE = 38;
 final int GAME1_BUBBLE_PADDING = 30;
-final int GAME1_STAMP_HIT_RADIUS = 70;
-final int GAME1_STAMP_HOLD = 22;
-final int GAME1_SPAWN_GAP = 180;
-final int GAME1_FEVER_COMBO = 8;
-final int GAME1_INCOMING_TYPE_MS = 1200;
-final int GAME1_DURATION_MS = 60000;
-final int GAME1_START_WAIT_MS = 600;
-final int GAME1_END_WAIT_MS = 350;
-final float GAME1_INITIAL_SPEED = 2.2;
-final float GAME1_MAX_SPEED = 5.0;
-final float GAME1_SPEED_RAMP = 0.6;
-final int GAME1_SPEED_RAMP_FRAMES = 900;
-
+final int GAME1_STAMP_HIT_RADIUS = difficultyValue(DIFFICULTY_STAMP_HIT_RADIUS[0]);
+final int GAME1_STAMP_HOLD = difficultyValue(DIFFICULTY_STAMP_HOLD_FRAMES[0]);
+final int GAME1_SPAWN_GAP = difficultyValue(DIFFICULTY_SPAWN_GAP[0]);
+final int GAME1_FEVER_COMBO = difficultyValue(DIFFICULTY_FEVER_COMBO[0]);
+final int GAME1_INCOMING_TYPE_MS = difficultyValue(DIFFICULTY_MESSAGE_TYPE_MS[0]);
+final int GAME1_DURATION_MS = difficultyValue(DIFFICULTY_DURATION_MS[0]);
+final int GAME1_START_WAIT_MS = difficultyValue(DIFFICULTY_START_WAIT_MS[0]);
+final int GAME1_END_WAIT_MS = difficultyValue(DIFFICULTY_END_WAIT_MS[0]);
+final float GAME1_INITIAL_SPEED = difficultyNumber(DIFFICULTY_INITIAL_SPEED[0]);
+final float GAME1_MAX_SPEED = difficultyNumber(DIFFICULTY_MAX_SPEED[0]);
+final float GAME1_SPEED_RAMP = difficultyNumber(DIFFICULTY_SPEED_RAMP[0]);
+final int GAME1_SPEED_RAMP_FRAMES = difficultyValue(DIFFICULTY_SPEED_RAMP_FRAMES[0]);
 // 会話セットごとに、相手のメッセージ1件と返信3〜5件を用意する
 Game1ConversationData[] game1Conversations = {
   new Game1ConversationData("明日の会議で使う資料を作成しました。確認をお願いします",
@@ -535,32 +534,32 @@ Game1ConversationData[] getGame1Conversations() {
 }
 
 float getGameInitialMessageSpeed() {
-  if (game1ModeIndex == 1) return GAME2_INITIAL_MESSAGE_SPEED;
-  if (game1ModeIndex == 2) return GAME3_INITIAL_MESSAGE_SPEED;
+  if (game1ModeIndex == 1) return difficultyNumber(DIFFICULTY_INITIAL_SPEED[1]);
+  if (game1ModeIndex == 2) return difficultyNumber(DIFFICULTY_INITIAL_SPEED[2]);
   return GAME1_INITIAL_SPEED;
 }
 
 float getGameMaxMessageSpeed() {
-  if (game1ModeIndex == 1) return GAME2_MAX_MESSAGE_SPEED;
-  if (game1ModeIndex == 2) return GAME3_MAX_MESSAGE_SPEED;
+  if (game1ModeIndex == 1) return difficultyNumber(DIFFICULTY_MAX_SPEED[1]);
+  if (game1ModeIndex == 2) return difficultyNumber(DIFFICULTY_MAX_SPEED[2]);
   return GAME1_MAX_SPEED;
 }
 
 float getGameSpeedRampAmount() {
-  if (game1ModeIndex == 1) return GAME2_SPEED_RAMP_AMOUNT;
-  if (game1ModeIndex == 2) return GAME3_SPEED_RAMP_AMOUNT;
+  if (game1ModeIndex == 1) return difficultyNumber(DIFFICULTY_SPEED_RAMP[1]);
+  if (game1ModeIndex == 2) return difficultyNumber(DIFFICULTY_SPEED_RAMP[2]);
   return GAME1_SPEED_RAMP;
 }
 
 int getGameSpeedRampFrames() {
-  if (game1ModeIndex == 1) return GAME2_SPEED_RAMP_FRAMES;
-  if (game1ModeIndex == 2) return GAME3_SPEED_RAMP_FRAMES;
+  if (game1ModeIndex == 1) return difficultyValue(DIFFICULTY_SPEED_RAMP_FRAMES[0]);
+  if (game1ModeIndex == 2) return difficultyValue(DIFFICULTY_SPEED_RAMP_FRAMES[0]);
   return GAME1_SPEED_RAMP_FRAMES;
 }
 
 int getGameMessageSpawnGap() {
-  if (game1ModeIndex == 1) return GAME2_MESSAGE_SPAWN_GAP;
-  if (game1ModeIndex == 2) return GAME3_MESSAGE_SPAWN_GAP;
+  if (game1ModeIndex == 1) return difficultyValue(DIFFICULTY_SPAWN_GAP[0]);
+  if (game1ModeIndex == 2) return difficultyValue(DIFFICULTY_SPAWN_GAP[0]);
   return GAME1_SPAWN_GAP;
 }
 
@@ -881,3 +880,4 @@ void game1MousePressed() {
 
   game1StampAt(mouseX, mouseY);
 }
+

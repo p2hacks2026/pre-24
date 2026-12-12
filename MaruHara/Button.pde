@@ -42,7 +42,8 @@ void drawButton(
                        nextExplainIndex);
 
   // 押した瞬間だけ処理する
-  boolean clickDown = mousePressed || hardwareClickPending;
+  boolean clickDown = (mousePressed && !isArduinoConnected())
+    || hardwareClickPending;
   if (clickDown && !wasMousePressed) {
     button.handleMousePressed();
   }

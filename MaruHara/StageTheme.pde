@@ -67,7 +67,7 @@ int[] STAGE_GAMEOVER_IMAGE_INDEX = {
 
 // EXPLAIN画面：ステージごとの文章・背景・画像
 String[] EXPLAIN_STAGE_HEADINGS = {
-  "上司からのメッセージ",
+  "部下からのメッセージ",
   "彼女からのメッセージ",
   "母親からのメッセージ"
 };

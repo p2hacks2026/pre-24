@@ -2,13 +2,6 @@
 
 // ヘッダー左右の顔画像は StageTheme.pde でステージ別に設定する。
 
-// GAME2の返信が上がる速度と、次の返信が出る間隔。
-float GAME2_INITIAL_MESSAGE_SPEED = 2.2;
-float GAME2_MAX_MESSAGE_SPEED = 5.0;
-float GAME2_SPEED_RAMP_AMOUNT = 0.6;
-int GAME2_SPEED_RAMP_FRAMES = 900;
-int GAME2_MESSAGE_SPAWN_GAP = 180;
-
 Game1ConversationData[] game2Conversations = {
   new Game1ConversationData("今日、バイト早く終わりそう",
     new Game1ReplyData[] {
@@ -168,3 +161,4 @@ void GAME2() {
   // PImage game2Image = images[IMG_GAME2];
   // if (game2Image != null) image(game2Image, x, y, w, h);
 }
+

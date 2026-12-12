@@ -2,12 +2,6 @@
 
 // ヘッダー左右の顔画像は StageTheme.pde でステージ別に設定する。
 
-// GAME3の返信が上がる速度と、次の返信が出る間隔。
-float GAME3_INITIAL_MESSAGE_SPEED = 2.2;
-float GAME3_MAX_MESSAGE_SPEED = 5.0;
-float GAME3_SPEED_RAMP_AMOUNT = 0.6;
-int GAME3_SPEED_RAMP_FRAMES = 900;
-int GAME3_MESSAGE_SPAWN_GAP = 180;
 Game1ConversationData[] game3Conversations = {
   new Game1ConversationData("今日から急に寒くなったね！風邪ひいてない？暖かくして寝るんだよ",
     new Game1ReplyData[] {
@@ -166,3 +160,4 @@ void GAME3() {
   // PImage game3Image = images[IMG_GAME3];
   // if (game3Image != null) image(game3Image, x, y, w, h);
 }
+

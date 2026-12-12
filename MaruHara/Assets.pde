@@ -18,6 +18,9 @@ final int IMG_EXPLAIN = 15;
 final int IMG_VERSUS_PROTAGONIST = 16;
 final int IMG_VERSUS_GIRLFRIEND = 17;
 final int IMG_VERSUS_MOTHER = 18;
+final int IMG_TITLE_LOGO = 19;
+final int IMG_TITLE_ANGRY = 20;
+final int IMG_TITLE_GOOD = 21;
 
 String[] IMAGE_FILES = {
   "logo.png",
@@ -38,7 +41,10 @@ String[] IMAGE_FILES = {
   "explain.png",
   "Shujinkou.png",
   "Girlfriend.png",
-  "Mother.png"
+  "Mother.png",
+  "logos.png",
+  "angry.png",
+  "Good.png"
 };
 
 PImage[] images = new PImage[IMAGE_FILES.length];

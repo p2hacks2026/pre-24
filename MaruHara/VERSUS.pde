@@ -40,7 +40,6 @@ void VERSUS() {
 
   drawNotebookBackground(versusStage);
   imageMode(CENTER);
-  drawVersusImage(images[IMG_LOGO], width * 0.5, height * 0.17, 460, 165);
 
   float slide = constrain(elapsed / 490.0, 0, 1);
   float easedSlide = 1 - pow(1 - slide, 3);

@@ -21,6 +21,7 @@ ArrayList<Ring> rings = new ArrayList<Ring>();
 
 // マウスクリック時の処理（gameState管理に統一済み）
 void mousePressed() {
+  if (isArduinoConnected()) return;
   handlePointerClick();
 }
 
@@ -30,10 +31,11 @@ void handlePointerClick() {
 
   if (gameState.equals("TITLE")) {
     float d = dist(mouseX, mouseY, TITLE_BUTTON_X, TITLE_BUTTON_Y);
-    boolean isCenterArea = (d <= HIT_RADIUS);
+    boolean isCenterArea = (d <= TITLE_STAMP_D * 0.65);
 
     if (isCenterArea && !stampSuccess) {
       stampSuccess = true;
+      titleImageGood = true;
       stateTimer = millis();
     }
     if (isCenterArea) {
@@ -88,9 +90,10 @@ void spawnClickSparks(float x, float y) {
 void drawClickEffects() {
   pushStyle();
   noFill();
-  stroke(255, 0, 0, mousePressed ? 135 : 65);
-  strokeWeight(mousePressed ? 3 : 2);
-  float cursorDiameter = mousePressed ? 120 : 150;
+  boolean pointerPressed = mousePressed && !isArduinoConnected();
+  stroke(255, 0, 0, pointerPressed ? 135 : 65);
+  strokeWeight(pointerPressed ? 3 : 2);
+  float cursorDiameter = pointerPressed ? 120 : 150;
   ellipse(mouseX, mouseY, cursorDiameter, cursorDiameter);
 
   for (int i = sparks.size() - 1; i >= 0; i--) {

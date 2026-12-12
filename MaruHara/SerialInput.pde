@@ -35,6 +35,10 @@ void setupSerialInput() {
   }
 }
 
+boolean isArduinoConnected() {
+  return arduinoSerial != null;
+}
+
 // Arduino 側から Serial.println(1) または Serial.write(1) を受信する
 void serialEvent(Serial source) {
   while (source.available() > 0) {
